@@ -1,0 +1,23 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "shoply-app-52880",
+          "appId": "1:1008875652462:android:6becdc648029327aaeed7f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "shoply-app-52880",
+          "configurations": {
+            "android": "1:1008875652462:android:6becdc648029327aaeed7f",
+            "ios": "1:1008875652462:ios:b99182a622983728aeed7f",
+            "web": "1:1008875652462:web:ff12ae0b6fdff049aeed7f"
+          }
+        }
+      }
+    }
+  }
+}

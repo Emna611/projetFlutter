@@ -1,0 +1,27 @@
+name: shoply_app
+description: A simplified e-commerce Flutter app for mini-project (Shoply App)
+publish_to: 'none'
+version: 0.0.1
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  provider: ^6.1.0
+  http: ^1.2.0
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  google_sign_in: ^6.2.1
+  flutter_facebook_auth: ^7.1.2
+  lottie: ^3.0.0
+  image_picker: ^1.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

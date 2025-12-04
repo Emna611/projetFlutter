@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Fonction pour vérifier si l'utilisateur est admin
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'Rp7ifx27uYadFsEqDafxXN8GCUP2';
+    }
+    
+    // Fonction pour vérifier si l'utilisateur est authentifié
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Fonction pour vérifier si c'est le propriétaire
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Collection users - Lecture publique, écriture par propriétaire ou admin
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isOwner(userId) || isAdmin();
+      
+      // Sous-collection favorites
+      match /favorites/{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+    
+    // Collection orders - Lecture par propriétaire ou admin, écriture par utilisateur connecté
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+    
+    // Collection reviews - Lecture publique, écriture par utilisateur connecté
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+    
+    // Collection activities - Lecture/écriture pour tous (admin dashboard)
+    match /activities/{activityId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+    
+    // Collection user_behavior - Pour le ML
+    match /user_behavior/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Collection categories - Lecture publique, écriture admin seulement
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // Collection products - Lecture publique, écriture admin seulement
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
